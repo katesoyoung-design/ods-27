@@ -1,0 +1,452 @@
+@charset "UTF-8";
+/* ==========================================================================
+   ods-27-common.css
+   - 구형 태블릿 호환 공통 CSS (iOS 9+, Android 4.4+ WebView)
+   - 모든 선택자는 .ods-27- 로 시작한다. (*, html, body, 태그 단독 선택자 금지)
+   - 컴포넌트 선택자는 모두 .ods-27-wrap 으로 시작한다. (래퍼 초기화보다 우선순위를 높이기 위함)
+   - CSS 변수(var) 대신 아래 디자인 토큰 표의 값을 그대로 복사해서 쓴다.
+   ==========================================================================
+
+   [디자인 토큰] ※ 피그마 시안 값으로 교체할 것
+   --------------------------------------------------------------------------
+   색상
+     메인(Primary)        #0046FF
+     메인 눌림(Pressed)    #0036C7
+     본문 텍스트           #222222
+     보조 텍스트           #666666
+     비활성 텍스트         #AAAAAA
+     구분선               #E5E5E5
+     배경(회색)           #F5F6F8
+     배경(흰색)           #FFFFFF
+     오류/경고            #E5373A
+
+   글꼴 크기 / 줄 높이
+     제목 1   28px / 38px
+     제목 2   22px / 32px
+     제목 3   18px / 26px
+     본문     16px / 24px
+     보조     14px / 20px
+     캡션     12px / 18px
+
+   간격 (margin / padding)
+     4px, 8px, 12px, 16px, 20px, 24px, 32px, 40px
+
+   모서리 둥글기
+     작게 4px, 보통 8px, 크게 12px
+
+   분기점
+     기본(태블릿 가로) 1024px 이상
+     @media screen and (max-width: 1023px)  태블릿 세로
+     @media screen and (max-width: 767px)   소형 화면
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. 래퍼 범위 초기화 (기존 앱 화면에 영향 주지 않음)
+   -------------------------------------------------------------------------- */
+.ods-27-wrap,
+.ods-27-wrap *,
+.ods-27-wrap *:before,
+.ods-27-wrap *:after {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.ods-27-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #F5F6F8;
+    color: #222222;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    word-break: keep-all;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.ods-27-wrap h1,
+.ods-27-wrap h2,
+.ods-27-wrap h3,
+.ods-27-wrap h4,
+.ods-27-wrap p,
+.ods-27-wrap ul,
+.ods-27-wrap ol,
+.ods-27-wrap li,
+.ods-27-wrap dl,
+.ods-27-wrap dt,
+.ods-27-wrap dd,
+.ods-27-wrap figure {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: normal;
+    line-height: inherit;
+}
+
+.ods-27-wrap ul,
+.ods-27-wrap ol {
+    list-style: none;
+}
+
+.ods-27-wrap a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ods-27-wrap img {
+    max-width: 100%;
+    border: 0;
+    vertical-align: top;
+}
+
+.ods-27-wrap button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.ods-27-wrap input,
+.ods-27-wrap select,
+.ods-27-wrap textarea {
+    margin: 0;
+    font-family: inherit;
+    font-size: 16px; /* 16px 미만이면 iOS에서 포커스 시 화면이 확대됨 */
+    -webkit-border-radius: 0;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* 새로 만드는 독립 HTML(ods-27-*.html)에서만 body에 붙이는 클래스 */
+.ods-27-body {
+    margin: 0;
+    padding: 0;
+    background: #F5F6F8;
+}
+
+/* 화면에는 숨기고 스크린리더에는 읽히는 텍스트 (접근성) */
+.ods-27-wrap .ods-27-blind {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. 레이아웃 (grid, gap 금지 → flex + margin/padding)
+   -------------------------------------------------------------------------- */
+.ods-27-wrap .ods-27-container {
+    width: 100%;
+    padding: 0 40px;
+}
+
+.ods-27-wrap .ods-27-header {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 40px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.ods-27-wrap .ods-27-header__title {
+    font-size: 22px;
+    line-height: 32px;
+    font-weight: bold;
+}
+
+/* 본문 구역 */
+.ods-27-wrap .ods-27-section {
+    padding: 24px 0 40px;
+}
+
+/* 가로 배치 행 */
+.ods-27-wrap .ods-27-row {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+
+/* 2단 레이아웃: 부모 음수 margin + 자식 padding 으로 간격(24px) */
+.ods-27-wrap .ods-27-cols {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin: 0 -12px;
+}
+
+.ods-27-wrap .ods-27-cols__item {
+    width: 50%;
+    padding: 0 12px;
+    margin-bottom: 24px;
+}
+
+.ods-27-wrap .ods-27-cols__item--third {
+    width: 33.3333%;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. 공통 컴포넌트
+   -------------------------------------------------------------------------- */
+.ods-27-wrap .ods-27-card {
+    padding: 24px;
+    background: #FFFFFF;
+    -webkit-border-radius: 12px;
+    border-radius: 12px;
+    -webkit-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.ods-27-wrap .ods-27-card__title {
+    margin-bottom: 8px;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: bold;
+}
+
+.ods-27-wrap .ods-27-card__desc {
+    color: #666666;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.ods-27-wrap .ods-27-btn-group {
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 24px;
+}
+
+.ods-27-wrap .ods-27-btn-group__item {
+    -webkit-flex: 1 1 0%;
+    flex: 1 1 0%;
+    min-width: 0;
+    margin-right: 8px;
+}
+
+.ods-27-wrap .ods-27-btn-group__item:last-child {
+    margin-right: 0;
+}
+
+.ods-27-wrap .ods-27-btn {
+    display: block;
+    width: 100%;
+    height: 56px;
+    padding: 0 16px;
+    -webkit-border-radius: 8px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 56px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ods-27-wrap .ods-27-btn--primary {
+    background: #0046FF;
+    color: #FFFFFF;
+}
+
+.ods-27-wrap .ods-27-btn--primary:active {
+    background: #0036C7;
+}
+
+.ods-27-wrap .ods-27-btn--line {
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    color: #222222;
+    line-height: 54px; /* border 1px x 2 보정 */
+}
+
+.ods-27-wrap .ods-27-btn--small {
+    width: auto;
+    height: 44px; /* 터치 영역 최소 44px (접근성) */
+    padding: 0 16px;
+    font-size: 14px;
+    line-height: 42px;
+}
+
+.ods-27-wrap .ods-27-btn[disabled] {
+    background: #E5E5E5;
+    color: #AAAAAA;
+    cursor: default;
+}
+
+/* 탭 (상태 클래스 예시: .ods-27-tab__btn.is-active) */
+.ods-27-wrap .ods-27-tab {
+    display: -webkit-flex;
+    display: flex;
+    border-bottom: 1px solid #E5E5E5;
+    background: #FFFFFF;
+}
+
+.ods-27-wrap .ods-27-tab__btn {
+    -webkit-flex: 1 1 0%;
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 52px;
+    color: #666666;
+    font-size: 16px;
+    line-height: 52px;
+    text-align: center;
+}
+
+.ods-27-wrap .ods-27-tab__btn.is-active {
+    color: #0046FF;
+    font-weight: bold;
+    border-bottom: 2px solid #0046FF;
+}
+
+.ods-27-wrap .ods-27-tab-panel {
+    display: none;
+}
+
+.ods-27-wrap .ods-27-tab-panel.is-active {
+    display: block;
+}
+
+
+/* 가로로 긴 테이블: 부모 영역 안에서만 가로 스크롤
+   ※ 이 래퍼를 감싼 flex 자식(본문 영역 등)에는 반드시 min-width: 0 을 줄 것.
+      없으면 페이지 전체가 표 폭만큼 늘어난다. */
+.ods-27-wrap .ods-27-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    -webkit-border-radius: 8px;
+    border-radius: 8px;
+}
+
+.ods-27-wrap .ods-27-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.ods-27-wrap .ods-27-table--w1200 {
+    min-width: 1200px;
+}
+
+.ods-27-wrap .ods-27-table--w1400 {
+    min-width: 1400px;
+}
+
+.ods-27-wrap .ods-27-table--w1600 {
+    min-width: 1600px;
+}
+
+.ods-27-wrap .ods-27-table th,
+.ods-27-wrap .ods-27-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #E5E5E5;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.ods-27-wrap .ods-27-table th {
+    background: #F5F6F8;
+    color: #666666;
+    font-weight: bold;
+}
+
+.ods-27-wrap .ods-27-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ods-27-wrap .ods-27-table .ods-27-table__num {
+    text-align: right;
+}
+
+.ods-27-wrap .ods-27-table .ods-27-table__left {
+    text-align: left;
+}
+
+.ods-27-wrap .ods-27-table .ods-27-table__wrap {
+    min-width: 240px;
+    white-space: normal;
+    word-break: keep-all;
+}
+
+.ods-27-wrap .ods-27-table-scroll:focus {
+    outline: 2px solid #0046FF;
+    outline-offset: 2px;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. 반응형 - 태블릿 세로 (768px ~ 1023px)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 1023px) {
+    .ods-27-wrap .ods-27-container {
+        padding: 0 24px;
+    }
+
+    .ods-27-wrap .ods-27-header {
+        padding: 0 24px;
+    }
+
+    .ods-27-wrap .ods-27-cols__item--third {
+        width: 50%;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. 반응형 - 소형 화면 (767px 이하)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 767px) {
+    .ods-27-wrap .ods-27-container {
+        padding: 0 16px;
+    }
+
+    .ods-27-wrap .ods-27-header {
+        height: 56px;
+        padding: 0 16px;
+    }
+
+    .ods-27-wrap .ods-27-header__title {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    .ods-27-wrap .ods-27-cols__item,
+    .ods-27-wrap .ods-27-cols__item--third {
+        width: 100%;
+    }
+
+    .ods-27-wrap .ods-27-card {
+        padding: 20px;
+    }
+}

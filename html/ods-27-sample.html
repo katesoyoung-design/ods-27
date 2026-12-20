@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+    <title>ODS-27 샘플 화면</title>
+    <link rel="stylesheet" href="../css/ods-27-common.css">
+</head>
+<body class="ods-27-body">
+
+<div class="ods-27-wrap">
+
+    <header class="ods-27-header">
+        <h1 class="ods-27-header__title">샘플 화면</h1>
+        <button type="button" class="ods-27-btn ods-27-btn--line ods-27-btn--small">닫기</button>
+    </header>
+
+    <div class="ods-27-tab" role="tablist">
+        <button type="button" class="ods-27-tab__btn js-ods-27-tab is-active" role="tab" aria-selected="true" data-ods-27-target="ods-27-panel-1">계좌</button>
+        <button type="button" class="ods-27-tab__btn js-ods-27-tab" role="tab" aria-selected="false" data-ods-27-target="ods-27-panel-2">거래내역</button>
+    </div>
+
+    <main class="ods-27-container">
+
+        <section id="ods-27-panel-1" class="ods-27-tab-panel ods-27-section is-active" role="tabpanel">
+            <h2 class="ods-27-blind">계좌 목록</h2>
+            <ul class="ods-27-cols">
+                <li class="ods-27-cols__item ods-27-cols__item--third">
+                    <div class="ods-27-card">
+                        <h3 class="ods-27-card__title">입출금 통장</h3>
+                        <p class="ods-27-card__desc">123-456-789012</p>
+                    </div>
+                </li>
+                <li class="ods-27-cols__item ods-27-cols__item--third">
+                    <div class="ods-27-card">
+                        <h3 class="ods-27-card__title">적금 통장</h3>
+                        <p class="ods-27-card__desc">987-654-321098</p>
+                    </div>
+                </li>
+                <li class="ods-27-cols__item ods-27-cols__item--third">
+                    <div class="ods-27-card">
+                        <h3 class="ods-27-card__title">예금 통장</h3>
+                        <p class="ods-27-card__desc">555-123-456789</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="ods-27-btn-group">
+                <div class="ods-27-btn-group__item">
+                    <button type="button" class="ods-27-btn ods-27-btn--line">취소</button>
+                </div>
+                <div class="ods-27-btn-group__item">
+                    <button type="button" class="ods-27-btn ods-27-btn--primary">확인</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="ods-27-panel-2" class="ods-27-tab-panel ods-27-section" role="tabpanel">
+            <h2 class="ods-27-blind">거래내역</h2>
+            <div class="ods-27-table-scroll" tabindex="0" role="region" aria-label="거래내역 표, 좌우로 스크롤">
+                <table class="ods-27-table ods-27-table--w1200">
+                    <caption class="ods-27-blind">거래내역</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">거래일</th>
+                            <th scope="col">구분</th>
+                            <th scope="col">적요</th>
+                            <th scope="col">거래금액(원)</th>
+                            <th scope="col">잔액(원)</th>
+                            <th scope="col">계좌번호</th>
+                            <th scope="col">채널</th>
+                            <th scope="col">상태</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026.12.20</td>
+                            <td>입금</td>
+                            <td class="ods-27-table__left">급여</td>
+                            <td class="ods-27-table__num">3,500,000</td>
+                            <td class="ods-27-table__num">5,820,000</td>
+                            <td>123-456-789012</td>
+                            <td>모바일</td>
+                            <td>완료</td>
+                        </tr>
+                        <tr>
+                            <td>2026.12.19</td>
+                            <td>출금</td>
+                            <td class="ods-27-table__left">카드대금</td>
+                            <td class="ods-27-table__num">1,200,000</td>
+                            <td class="ods-27-table__num">2,320,000</td>
+                            <td>123-456-789012</td>
+                            <td>모바일</td>
+                            <td>완료</td>
+                        </tr>
+                        <tr>
+                            <td>2026.12.18</td>
+                            <td>출금</td>
+                            <td class="ods-27-table__left">이체 (홍길동)</td>
+                            <td class="ods-27-table__num">50,000</td>
+                            <td class="ods-27-table__num">3,520,000</td>
+                            <td>123-456-789012</td>
+                            <td>모바일</td>
+                            <td>처리중</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/ods-27-common.js"></script>
+</body>
+</html>
