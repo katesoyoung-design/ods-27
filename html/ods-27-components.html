@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="format-detection" content="telephone=no">
+    <title>ODS-27 컴포넌트 견본</title>
+    <link rel="stylesheet" href="../css/ods-27-common.css">
+</head>
+<body class="ods-27-body">
+<!--
+    ODS-27 컴포넌트·패턴 견본 페이지
+    - 모든 공통 컴포넌트와 레이아웃 패턴의 변형·상태를 한 화면에 모은 기준 페이지입니다.
+    - 새 컴포넌트를 만들면 여기에 섹션을 추가하고 specs/ods-27-catalog.md 표도 갱신합니다 (규칙 13번).
+    - 각 섹션의 id는 카탈로그의 "견본 위치"와 맞춥니다.
+    - 작업용 페이지이며 운영 앱에는 반영하지 않습니다.
+-->
+<div class="ods-27-wrap">
+
+    <header class="ods-27-header">
+        <h1 class="ods-27-header__title">컴포넌트 견본</h1>
+    </header>
+
+    <nav class="ods-27-subnav" aria-label="서브메뉴">
+        <ul class="ods-27-subnav__list">
+            <li class="ods-27-subnav__item"><a href="#frame" class="ods-27-subnav__link is-active" aria-current="page">서브메뉴 1</a></li>
+            <li class="ods-27-subnav__item"><a href="#btn" class="ods-27-subnav__link">서브메뉴 2</a></li>
+            <li class="ods-27-subnav__item"><a href="#table" class="ods-27-subnav__link">서브메뉴 3</a></li>
+        </ul>
+    </nav>
+
+    <main class="ods-27-main">
+
+        <!-- 공통 페이지 틀 -->
+        <section id="frame" class="ods-27-section">
+            <h2 class="ods-27-card__title">공통 페이지 틀 (.ods-27-header / .ods-27-subnav / .ods-27-main / .ods-27-bottom)</h2>
+            <p class="ods-27-card__desc">이 견본 페이지 자체가 상단 메뉴(.ods-27-header) + 서브메뉴(.ods-27-subnav, 있는 화면만) + 메인(.ods-27-main) + 하단 버튼 영역(.ods-27-bottom) 구조입니다.
+                위아래 padding은 .ods-27-main--pt0~40 / --pb0~40, .ods-27-bottom--pt0~40 / --pb0~40 수식어로만 조절합니다.</p>
+        </section>
+
+        <!-- 버튼 -->
+        <section id="btn" class="ods-27-section">
+            <h2 class="ods-27-card__title">버튼 (.ods-27-btn)</h2>
+            <div class="ods-27-btn-group">
+                <div class="ods-27-btn-group__item">
+                    <button type="button" class="ods-27-btn ods-27-btn--primary">Primary</button>
+                </div>
+                <div class="ods-27-btn-group__item">
+                    <button type="button" class="ods-27-btn ods-27-btn--line">Line</button>
+                </div>
+                <div class="ods-27-btn-group__item">
+                    <button type="button" class="ods-27-btn ods-27-btn--primary" disabled>Disabled</button>
+                </div>
+            </div>
+            <div class="ods-27-btn-group">
+                <div class="ods-27-btn-group__item">
+                    <button type="button" class="ods-27-btn ods-27-btn--line ods-27-btn--small">Small</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 카드 -->
+        <section id="card" class="ods-27-section">
+            <h2 class="ods-27-card__title">카드 (.ods-27-card) / 카드 3단 목록 패턴 (.ods-27-cols)</h2>
+            <ul class="ods-27-cols">
+                <li class="ods-27-cols__item ods-27-cols__item--third">
+                    <div class="ods-27-card">
+                        <h3 class="ods-27-card__title">카드 제목</h3>
+                        <p class="ods-27-card__desc">카드 설명 문구</p>
+                    </div>
+                </li>
+                <li class="ods-27-cols__item ods-27-cols__item--third">
+                    <div class="ods-27-card">
+                        <h3 class="ods-27-card__title">카드 제목</h3>
+                        <p class="ods-27-card__desc">카드 설명 문구</p>
+                    </div>
+                </li>
+                <li class="ods-27-cols__item ods-27-cols__item--third">
+                    <div class="ods-27-card">
+                        <h3 class="ods-27-card__title">카드 제목</h3>
+                        <p class="ods-27-card__desc">카드 설명 문구</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 탭 -->
+        <section id="tab" class="ods-27-section">
+            <h2 class="ods-27-card__title">탭 (.ods-27-tab)</h2>
+            <div class="ods-27-tab" role="tablist">
+                <button type="button" class="ods-27-tab__btn js-ods-27-tab is-active" role="tab" aria-selected="true" data-ods-27-target="ods-27-sample-tab-1">탭 1</button>
+                <button type="button" class="ods-27-tab__btn js-ods-27-tab" role="tab" aria-selected="false" data-ods-27-target="ods-27-sample-tab-2">탭 2</button>
+            </div>
+            <div id="ods-27-sample-tab-1" class="ods-27-tab-panel ods-27-section is-active" role="tabpanel">
+                <p class="ods-27-card__desc">탭 1 내용</p>
+            </div>
+            <div id="ods-27-sample-tab-2" class="ods-27-tab-panel ods-27-section" role="tabpanel">
+                <p class="ods-27-card__desc">탭 2 내용</p>
+            </div>
+        </section>
+
+        <!-- 데이터 테이블 -->
+        <section id="table" class="ods-27-section">
+            <h2 class="ods-27-card__title">가로 긴 결과표 (.ods-27-table-scroll + .ods-27-table)</h2>
+            <div class="ods-27-table-scroll" tabindex="0" role="region" aria-label="견본 표, 좌우로 스크롤">
+                <table class="ods-27-table ods-27-table--w1200">
+                    <caption class="ods-27-blind">견본 표</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">날짜</th>
+                            <th scope="col">구분</th>
+                            <th scope="col">내용</th>
+                            <th scope="col">금액(원)</th>
+                            <th scope="col">잔액(원)</th>
+                            <th scope="col">상태</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026.12.21</td>
+                            <td>입금</td>
+                            <td class="ods-27-table__left">예시 내용</td>
+                            <td class="ods-27-table__num">1,000,000</td>
+                            <td class="ods-27-table__num">5,000,000</td>
+                            <td>완료</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 새 컴포넌트 섹션은 이 위에 추가: <section id="카탈로그 견본 위치 이름" class="ods-27-section"> -->
+
+    </main>
+
+    <div class="ods-27-bottom">
+        <div class="ods-27-btn-group">
+            <div class="ods-27-btn-group__item">
+                <button type="button" class="ods-27-btn ods-27-btn--line">하단 버튼 영역 예시</button>
+            </div>
+            <div class="ods-27-btn-group__item">
+                <button type="button" class="ods-27-btn ods-27-btn--primary">확인</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="../js/ods-27-common.js"></script>
+</body>
+</html>

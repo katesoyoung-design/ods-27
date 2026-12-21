@@ -450,3 +450,179 @@
         padding: 20px;
     }
 }
+
+/* ==========================================================================
+   [페이지 틀 시작] 공통 페이지 틀 (규칙 14번)
+   구조: .ods-27-header(상단 메뉴) → (선택) .ods-27-subnav(서브메뉴) → (선택) 탭/단계 영역 → .ods-27-main(메인 컨텐츠) → (선택) .ods-27-bottom(하단 버튼 영역)
+   - 틀 클래스의 스타일은 이 블록에서만 정의한다. 화면 CSS에서 덮어쓰지 않는다.
+   - 위아래 padding 차이는 아래 수식어로만 조절한다 (--pt0 ~ --pt40, --pb0 ~ --pb40).
+     피그마 값이 목록에 없으면 이 블록에 수식어를 추가하고 카탈로그에 기록한다.
+   ========================================================================== */
+.ods-27-wrap .ods-27-main {
+    display: block;
+    width: 100%;
+    padding: 24px 40px 40px;
+}
+
+.ods-27-wrap .ods-27-subnav {
+    width: 100%;
+    padding: 0 40px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.ods-27-wrap .ods-27-subnav__list {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+
+.ods-27-wrap .ods-27-subnav__item {
+    margin-right: 24px;
+}
+
+.ods-27-wrap .ods-27-subnav__item:last-child {
+    margin-right: 0;
+}
+
+.ods-27-wrap .ods-27-subnav__link {
+    display: block;
+    min-height: 48px;
+    padding: 12px 0;
+    color: #666666;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.ods-27-wrap .ods-27-subnav__link.is-active {
+    color: #0046FF;
+    font-weight: bold;
+}
+
+.ods-27-wrap .ods-27-bottom {
+    width: 100%;
+    padding: 16px 40px 24px;
+    background: #FFFFFF;
+    border-top: 1px solid #E5E5E5;
+}
+
+.ods-27-wrap .ods-27-bottom .ods-27-btn-group {
+    margin-top: 0;
+}
+
+/* 위아래 padding 수식어 (좌우 padding은 분기점에서 자동 조절) */
+.ods-27-wrap .ods-27-main--pt0 {
+    padding-top: 0px;
+}
+
+.ods-27-wrap .ods-27-main--pt8 {
+    padding-top: 8px;
+}
+
+.ods-27-wrap .ods-27-main--pt16 {
+    padding-top: 16px;
+}
+
+.ods-27-wrap .ods-27-main--pt24 {
+    padding-top: 24px;
+}
+
+.ods-27-wrap .ods-27-main--pt32 {
+    padding-top: 32px;
+}
+
+.ods-27-wrap .ods-27-main--pt40 {
+    padding-top: 40px;
+}
+
+.ods-27-wrap .ods-27-main--pb0 {
+    padding-bottom: 0px;
+}
+
+.ods-27-wrap .ods-27-main--pb8 {
+    padding-bottom: 8px;
+}
+
+.ods-27-wrap .ods-27-main--pb16 {
+    padding-bottom: 16px;
+}
+
+.ods-27-wrap .ods-27-main--pb24 {
+    padding-bottom: 24px;
+}
+
+.ods-27-wrap .ods-27-main--pb32 {
+    padding-bottom: 32px;
+}
+
+.ods-27-wrap .ods-27-main--pb40 {
+    padding-bottom: 40px;
+}
+
+.ods-27-wrap .ods-27-bottom--pt0 {
+    padding-top: 0px;
+}
+
+.ods-27-wrap .ods-27-bottom--pt8 {
+    padding-top: 8px;
+}
+
+.ods-27-wrap .ods-27-bottom--pt16 {
+    padding-top: 16px;
+}
+
+.ods-27-wrap .ods-27-bottom--pt24 {
+    padding-top: 24px;
+}
+
+.ods-27-wrap .ods-27-bottom--pt32 {
+    padding-top: 32px;
+}
+
+.ods-27-wrap .ods-27-bottom--pt40 {
+    padding-top: 40px;
+}
+
+.ods-27-wrap .ods-27-bottom--pb0 {
+    padding-bottom: 0px;
+}
+
+.ods-27-wrap .ods-27-bottom--pb8 {
+    padding-bottom: 8px;
+}
+
+.ods-27-wrap .ods-27-bottom--pb16 {
+    padding-bottom: 16px;
+}
+
+.ods-27-wrap .ods-27-bottom--pb24 {
+    padding-bottom: 24px;
+}
+
+.ods-27-wrap .ods-27-bottom--pb32 {
+    padding-bottom: 32px;
+}
+
+.ods-27-wrap .ods-27-bottom--pb40 {
+    padding-bottom: 40px;
+}
+
+@media screen and (max-width: 1023px) {
+    .ods-27-wrap .ods-27-subnav,
+    .ods-27-wrap .ods-27-main,
+    .ods-27-wrap .ods-27-bottom {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .ods-27-wrap .ods-27-subnav,
+    .ods-27-wrap .ods-27-main,
+    .ods-27-wrap .ods-27-bottom {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+/* [페이지 틀 끝] ========================================================== */
