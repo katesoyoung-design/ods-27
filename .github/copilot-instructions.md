@@ -29,7 +29,7 @@ Copilot Chat, Edits, Agent 모드에서 코드를 생성·수정·리뷰할 때 
 - 6. HTML/리소스 중 외부 리소스·WebP·인라인 style/이벤트 금지
 - 4. 반응형의 분기점 값(1023px, 767px)과 `max-width` px 문법
 - 8. 충돌 방지(`ods-27-` 접두어, `.ods-27-wrap` 선택자, 전역 선택자 금지, 기존 파일·전역 변수 수정 금지)
-- 11. Figma MCP 결과 변환(React/Tailwind 그대로 사용 금지, 외부 이미지 URL 금지)
+- 11. Figma MCP 결과 변환(React/Tailwind 그대로 사용 금지, 외부 이미지 URL 금지), 11-2 피그마 추출 수치 파일이 있으면 그 값을 그대로 사용
 - 12-2 웹표준, 12-3 접근성, 페이지 전체 가로 스크롤 금지
 - 13. 카탈로그 읽기·갱신, 화면설계서 기반 화면은 기존 화면 검토 우선(재사용 → 조합 → 신규), 글자 그대로, 검토 표시
 - 14. 공통 페이지 틀 구조와 틀 스타일 (위아래 padding은 공통 수식어 안에서 화면별 선택 가능)
@@ -237,7 +237,7 @@ Copilot Chat, Edits, Agent 모드에서 코드를 생성·수정·리뷰할 때 
 
 ## 8. 기존 코드와의 충돌 방지 (접두어 `ods-27`)
 
-- 작업 폴더 구조는 `html/`, `css/`, `js/`, `images/`, `fonts/`, `specs/`(화면별 설정 문서, 운영 반영 안 함)로 고정한다. 이 외의 새 폴더는 만들지 않는다.
+- 작업 폴더 구조는 `html/`, `css/`, `js/`, `images/`, `fonts/`, `specs/`(화면별 설정·카탈로그·피그마 추출 수치, 운영 반영 안 함), `tools/`(작업용 도구, 운영 반영 안 함)로 고정한다. 이 외의 새 폴더는 만들지 않는다.
   - HTML → `html/`, CSS → `css/`, JS → `js/`, 이미지 → `images/`, 웹폰트 → `fonts/`
   - HTML에서 리소스는 상대 경로로 연결한다 (예: `../css/ods-27-common.css`).
   - 운영 앱에 반영할 때는 각 파일을 앱의 기존 폴더에 복사하므로, 하위 폴더를 만들지 않는다.
@@ -280,6 +280,7 @@ Copilot Chat, Edits, Agent 모드에서 코드를 생성·수정·리뷰할 때 
 ## 10. 저장 전 자가 점검표
 
 - [ ] 작업 전 `specs/ods-27-catalog.md`와 `html/ods-27-components.html`을 읽었음
+- [ ] `specs/figma/`에 해당 화면 JSON이 있으면 그 수치를 그대로 썼음
 - [ ] 해당 화면 `specs` 파일의 설정을 반영함 ([A] 절대 규칙과 충돌하는 설정은 없음)
 - [ ] `grid`, `gap` 없음
 - [ ] `clamp(`, `min(`, `max(`, `var(--`, `dvh`, `rem` 없음
@@ -323,6 +324,21 @@ Copilot Chat, Edits, Agent 모드에서 코드를 생성·수정·리뷰할 때 
 - 시안의 프레임 폭이 1024px이면 기본 스타일, 768px 프레임이 따로 있으면 `max-width: 1023px` 분기에 반영한다.
   세로·소형 시안이 없으면 1023px / 767px 분기는 1단 전환 등 합리적인 축소안으로 만들고, 그 내용을 사용자에게 알린다.
 - 피그마 레이어 이름이 아니라 화면 의미에 맞는 BEM 클래스명(`ods-27-account__balance`)을 쓴다.
+
+### 11-2. 피그마 추출 수치 파일 (`specs/figma/`) — MCP 대신 쓰는 정확한 수치
+- `tools/ods-27-figma-export.py`로 뽑은 `specs/figma/*.json`이 있으면, 그 화면의 치수·색상·글꼴·여백·모서리·그림자는
+  **반드시 이 파일의 값을 그대로 쓴다.** 캡처(`specs/figma/img/*.png`)는 모양 확인용이고, 수치는 JSON이 우선이다.
+- 어떤 JSON이 어떤 화면인지는 `specs/figma/_index.md`에서 찾는다. 필요한 화면의 JSON만 읽는다.
+- JSON의 `name`(레이어 이름)은 클래스·ID 이름에 쓰지 않는다 (규칙 15번).
+- 변환 방법:
+  - `autoLayout.gap` → 자식 요소의 margin, `autoLayout.padding` 순서는 [위, 오른쪽, 아래, 왼쪽]
+  - `sizing` FILL → `flex: 1 1 0%` 또는 `%` 폭, HUG → 폭 지정 없음, FIXED → `box.w` px
+  - `box`의 x, y는 간격 계산용이다. `position: absolute`로 좌표를 그대로 옮기지 않고 흐름·flex 배치로 만든다
+    (`absolutePosition: true`인 요소만 예외).
+  - `effects` 그림자 → `-webkit-box-shadow` + `box-shadow`, 흐림(BLUR) → 규칙 7번대로 반투명 배경색으로 대체
+  - `fill`이 `image`인 곳은 `images/`의 `ods-27-` 이미지로 연결하고, 파일이 없으면 TODO 주석을 남긴다.
+- JSON의 색상·글꼴 값이 디자인 토큰 표에 없으면 토큰 표에 추가하고 쓴다. `_tokens-summary.md`는 토큰 정리 참고용이다.
+- 수치 파일과 캡처가 서로 다르면 수치 파일을 따르고, 차이를 사용자에게 알린다.
 
 ## 12. 공통 클래스 재사용과 웹표준·반응형 원칙
 

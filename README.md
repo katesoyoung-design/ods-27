@@ -20,6 +20,8 @@ ods-27-project/
 ├── js/
 │   └── ods-27-common.js             ← 공통 JS (ES5, window.ODS27 네임스페이스)
 ├── images/                          ← 피그마에서 내보낸 이미지
+├── tools/
+│   └── ods-27-figma-export.py       ← 피그마 수치 자동 추출 도구 (운영 반영 안 함)
 ├── specs/
 │   ├── ods-27-catalog.md            ← 컴포넌트·패턴·화면 목록 기준표 (AI가 매번 읽고 갱신)
 │   └── ods-27-template.md           ← 화면별 설정 양식 (운영 반영 안 함)
@@ -79,8 +81,10 @@ AI는 지난 대화를 기억하지 못합니다. 그래서 디자인 기준을 
 
 ### 1단계: 피그마 컴포넌트 코딩
 
+먼저 컴포넌트 페이지를 추출합니다: `python3 tools/ods-27-figma-export.py --page "컴포넌트 페이지 이름" "피그마 파일 링크"`
+
 ```
-첨부한 피그마 컴포넌트 프레임들을 공통 컴포넌트로 코딩해줘. [프레임 링크 또는 캡처]
+specs/figma/_index.md 의 컴포넌트 프레임들(JSON 수치 + 캡처)을 공통 컴포넌트로 코딩해줘. 수치는 JSON 그대로 쓸 것(규칙 11-2).
 
 1단계 (먼저 보여주고 내 확인을 기다릴 것)
 - 컴포넌트 목록, 변형, 상태 정리
@@ -130,6 +134,43 @@ AI는 지난 대화를 기억하지 못합니다. 그래서 디자인 기준을 
 ### 요령
 - 각 단계가 끝날 때마다 소스 제어에서 **커밋**해 두세요.
 - 카탈로그 파일이 디자인 기준이므로, 사람이 직접 고쳐도 됩니다(예: 패턴 이름 정리, 상태 "확정" 변경).
+
+## 피그마 수치 자동 추출 (Figma MCP 대신)
+
+VS Code 채팅에서 Figma MCP가 막혀 있는 동안, 피그마 공식 API로 화면들의 **정확한 치수·색상·글꼴·여백**을 한꺼번에 뽑아
+`specs/figma/` 폴더에 저장합니다. AI는 그 파일의 값을 그대로 써서 코딩합니다(규칙 11-2).
+
+### 1) 피그마 토큰 만들기 (처음 한 번)
+1. 피그마 왼쪽 위 계정 메뉴 → **Settings** → **Security** 탭 → **Personal access tokens** → **Generate new token**
+2. 이름: `ods-27`, 만료 기간: 원하는 기간, 권한: **File content → Read-only** 만 선택
+3. 만들어진 토큰(`figd_`로 시작)을 복사해 둡니다. 다시 볼 수 없으니 잃어버리면 새로 만드세요.
+4. 토큰은 비밀번호와 같습니다. 채팅이나 파일, GitHub에 붙여 넣지 마세요.
+
+### 2) 추출 실행 (Codespaces 터미널)
+VS Code 위쪽 메뉴 **Terminal → New Terminal**을 열고:
+
+```
+# 페이지와 화면 목록 보기
+python3 tools/ods-27-figma-export.py --list "피그마 파일 링크"
+
+# 한 페이지의 모든 화면 뽑기 (페이지 이름은 목록에 나온 그대로)
+python3 tools/ods-27-figma-export.py --page "컴포넌트" "피그마 파일 링크"
+
+# 특정 프레임만 뽑기 (Copy link to selection 링크, 여러 개 가능)
+python3 tools/ods-27-figma-export.py "프레임 링크1" "프레임 링크2"
+```
+
+- 실행하면 토큰을 물어봅니다. 붙여 넣고 Enter (화면에는 안 보이는 게 정상).
+- 결과: `specs/figma/_index.md`(목록), `*.json`(수치), `img/*.png`(캡처), `_tokens-summary.md`(색상·글꼴 집계)
+- 피그마 API도 좌석 종류에 따라 사용량 제한이 있습니다. 100화면이면 약 20번 정도 요청하므로 Full·Dev 좌석이면 충분합니다.
+  View·Collab 좌석이면 제한에 걸릴 수 있습니다.
+- `specs/figma/`는 GitHub에 올라가지 않게 막아 두었습니다(`.gitignore`). codespace 안에는 남아 있습니다.
+
+### 3) AI에게 요청할 때
+```
+specs/figma/_index.md 에서 [프레임 이름] 의 JSON과 캡처를 읽고,
+규칙 11-2대로 수치를 그대로 써서 코딩해줘.
+```
 
 ## Figma MCP로 코딩시키기
 
